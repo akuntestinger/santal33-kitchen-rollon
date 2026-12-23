@@ -29,6 +29,11 @@ Safety: patch-test first — dab a coin-sized amount inside your elbow, wait 24 
 
 
 def main():
+    # Guard the entry-length limit before writing, so an accidental
+    # edit that pushes the recipe over 1000 characters fails loudly
+    # instead of silently producing an over-length submission.
+    assert ENTRY.strip(), "ENTRY must not be empty"
+    assert len(ENTRY) <= 1000, f"ENTRY is {len(ENTRY)} chars, limit is 1000"
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     output_path = os.path.join(output_dir, "entry.txt")
